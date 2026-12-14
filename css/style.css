@@ -56,7 +56,8 @@ a { color: var(--blue); }
 .header-inner nav a:hover { color: #fff; }
 
 .hero {
-  background: linear-gradient(135deg, var(--navy) 0%, #12325e 55%, #0e7490 100%);
+  background: linear-gradient(135deg, rgba(8,25,52,.88) 0%, rgba(18,50,94,.82) 55%, rgba(14,116,144,.78) 100%),
+    url("../images/hero.jpg") center/cover no-repeat;
   color: #fff;
   padding: 52px 0 44px;
   text-align: center;
@@ -163,7 +164,9 @@ a { color: var(--blue); }
 }
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .card-media { position: relative; aspect-ratio: 8 / 5; overflow: hidden; cursor: pointer; }
-.card-media svg { width: 100%; height: 100%; object-fit: cover; }
+.card-media svg, .card-media img.listing-photo { width: 100%; height: 100%; object-fit: cover; }
+.card-media img.listing-photo { transition: transform .45s ease; }
+.card:hover .card-media img.listing-photo { transform: scale(1.05); }
 .badge {
   position: absolute; top: 12px; left: 12px; color: #fff; font-size: 0.78rem;
   font-weight: 800; letter-spacing: 0.02em; padding: 5px 10px; border-radius: 999px;
@@ -279,7 +282,7 @@ a { color: var(--blue); }
   font-size: 1.3rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .detail-art { aspect-ratio: 16 / 7; overflow: hidden; }
-.detail-art svg { width: 100%; height: 100%; }
+.detail-art svg, .detail-art img.listing-photo { width: 100%; height: 100%; object-fit: cover; }
 .detail-body { padding: 24px 28px 28px; }
 .detail-body h2 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.02em; }
 .detail-addr { color: var(--muted); margin: 0 0 12px; }
@@ -314,7 +317,7 @@ table.compare th, table.compare td { padding: 10px 12px; border-bottom: 1px soli
 table.compare th { background: var(--bg); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; width: 150px; }
 table.compare tr:first-child td { border-bottom: 1px solid var(--line); }
 .cmp-art { aspect-ratio: 8 / 5; overflow: hidden; border-radius: 9px; margin-bottom: 8px; }
-.cmp-art svg { width: 100%; height: 100%; }
+.cmp-art svg, .cmp-art img.listing-photo { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
