@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeHunt — Atlanta Property Search &amp; Mortgage Estimator</title>
+<meta name="description" content="Search Atlanta homes by price, beds, neighbourhood and more. Save favourites, compare up to 3 homes side by side, and estimate your monthly payment — free, no sign-up, no data leaves your browser.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <div class="logo">Home<span>Hunt</span></div>
+      <p class="tagline">Atlanta homes, honestly searched</p>
+    </div>
+    <nav>
+      <a href="#browse">Browse homes</a>
+      <a href="#calculator">Payment calculator</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Find a home in Atlanta <span>without the noise.</span></h1>
+    <p>Search real-style listings by price, bedrooms, neighbourhood and more. Save the ones you love, compare them side by side, and see what each one would actually cost you per month.</p>
+    <div class="search-bar">
+      <input type="search" id="searchInput" placeholder="Search by neighbourhood, street, or feature — try “pool” or “Buckhead”…" aria-label="Search homes">
+      <button type="button" id="searchBtn">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div><b>24</b><span>sample homes</span></div>
+      <div><b>17</b><span>neighbourhoods</span></div>
+      <div><b>$289k – $1.25M</b><span>price range</span></div>
+      <div><b>$0</b><span>sign-up · no tracking</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap layout" id="browse">
+  <button class="filter-toggle" id="filterToggle" type="button">☰ Filters</button>
+
+  <aside class="filters" id="filters" aria-label="Filters">
+    <h2>Filters</h2>
+    <p class="hint">Every filter updates the results instantly.</p>
+
+    <div class="filter-group">
+      <span>Price</span>
+      <div class="price-row">
+        <select id="minPrice" aria-label="Minimum price"></select>
+        <select id="maxPrice" aria-label="Maximum price"></select>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label for="bedsSel">Bedrooms (minimum)</label>
+      <select id="bedsSel">
+        <option value="">Any</option>
+        <option value="1">1+</option>
+        <option value="2">2+</option>
+        <option value="3">3+</option>
+        <option value="4">4+</option>
+        <option value="5">5+</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bathsSel">Bathrooms (minimum)</label>
+      <select id="bathsSel">
+        <option value="">Any</option>
+        <option value="1">1+</option>
+        <option value="2">2+</option>
+        <option value="3">3+</option>
+        <option value="4">4+</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="statusSel">Listing status</label>
+      <select id="statusSel">
+        <option value="">All statuses</option>
+        <option value="New">New</option>
+        <option value="Open House">Open House</option>
+        <option value="Price Drop">Price Drop</option>
+        <option value="For Sale">For Sale</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <span>Property type</span>
+      <div class="checks" id="typeChecks"></div>
+    </div>
+
+    <div class="filter-group">
+      <span>Neighbourhood</span>
+      <div class="checks" id="hoodChecks"></div>
+    </div>
+
+    <div class="filter-group">
+      <label class="saved-toggle"><input type="checkbox" id="savedOnly"> ♥ Saved homes only</label>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="clearFilters" type="button">Clear all filters</button>
+  </aside>
+
+  <section aria-label="Search results">
+    <div class="results-head">
+      <h2 id="resultCount">24 homes</h2>
+      <span id="activeFilters"></span>
+      <span class="spacer"></span>
+      <label class="sort-row">Sort by
+        <select id="sortSel">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="newest">Newest listed</option>
+          <option value="beds">Most bedrooms</option>
+          <option value="sqft">Largest first</option>
+          <option value="ppsf">Best value ($/sqft)</option>
+        </select>
+      </label>
+    </div>
+    <p id="statsLine"></p>
+    <div class="grid" id="results"></div>
+  </section>
+</main>
+
+<section class="calc-section" id="calculator">
+  <div class="wrap">
+    <h2>What would it cost <span>per month?</span></h2>
+    <p>Enter a price and see the full monthly picture — principal &amp; interest, property tax, insurance and HOA. No sign-up, no email, no lead capture.</p>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <label for="cPrice">Home price ($)</label>
+        <input type="number" id="cPrice" value="550000" min="50000" max="5000000" step="5000">
+        <div class="row2">
+          <div>
+            <label for="cDown">Down payment (%)</label>
+            <input type="number" id="cDown" value="20" min="0" max="90" step="1">
+          </div>
+          <div>
+            <label for="cRate">Interest rate (% / yr)</label>
+            <input type="number" id="cRate" value="6.5" min="0" max="20" step="0.05">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="cYears">Loan term (years)</label>
+            <input type="number" id="cYears" value="30" min="5" max="40" step="1">
+          </div>
+          <div>
+            <label for="cHoa">HOA ($ / month)</label>
+            <input type="number" id="cHoa" value="0" min="0" max="2000" step="10">
+          </div>
+        </div>
+        <p class="calc-note" id="cDownAmt">Down payment: $110,000</p>
+        <p class="calc-note" id="cLoanAmt">Loan amount: $440,000</p>
+        <p style="margin-top:14px"><button class="btn btn-primary" id="cPreset" type="button">Reset to a typical Atlanta home</button></p>
+      </div>
+      <div class="calc-out">
+        <p class="total-label">Estimated monthly payment</p>
+        <p class="total" id="cTotal">—</p>
+        <div class="breakdown">
+          <div><span>Principal &amp; interest</span><b id="cPI">—</b></div>
+          <div><span>Property tax (~1.1%/yr)</span><b id="cTax">—</b></div>
+          <div><span>Homeowner's insurance</span><b id="cIns">—</b></div>
+          <div><span>HOA</span><b id="cHoaOut">—</b></div>
+        </div>
+        <p class="fineprint">Estimates only — tax uses a 1.1%/yr Atlanta-area rate and insurance is a rough estimate. Your lender's numbers will differ. Not financial advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>How HomeHunt works</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="num">1</div>
+      <h3>Search like a buyer</h3>
+      <p>Filter by price, beds, baths, type and neighbourhood — or just type “pool” and see every home that has one.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">2</div>
+      <h3>Save &amp; compare</h3>
+      <p>Heart the homes you like (they stay saved in your browser) and compare up to 3 side by side — price, size, $/sqft, HOA and monthly cost.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">3</div>
+      <h3>Know the monthly cost</h3>
+      <p>Every home shows an estimated monthly payment. Change the down payment, rate or term and watch it update instantly.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>HomeHunt — a demo project by <a href="https://github.com/salehin-shahed">Salehin Shahed</a> · Built with plain HTML, CSS &amp; JavaScript.</span>
+    <span>All listings are fictional samples for demonstration. Not real properties, not financial advice.</span>
+  </div>
+</footer>
+
+<div class="compare-bar" id="compareBar" hidden></div>
+
+<!-- Detail modal -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="detail-art" id="detailArt"></div>
+    <div class="detail-body">
+      <h2 id="detailTitle"></h2>
+      <p class="detail-addr" id="detailAddr"></p>
+      <p class="detail-price" id="detailPrice"></p>
+      <div class="detail-specs" id="detailMeta"></div>
+      <p class="detail-desc" id="detailDesc"></p>
+      <h3>Features</h3>
+      <ul class="feature-list" id="detailFeatures"></ul>
+      <div class="detail-actions">
+        <button class="btn btn-primary" id="detailFav" type="button">♡ Save this home</button>
+        <button class="btn btn-ghost" id="detailCompare" type="button">+ Add to compare</button>
+      </div>
+      <div class="mini-calc">
+        <h3>Monthly payment estimator</h3>
+        <p class="hint">Adjust the numbers — the estimate updates instantly.</p>
+        <div class="mini-inputs">
+          <div><label for="mDown">Down payment (%)</label><input type="number" id="mDown" value="20" min="0" max="90" step="1"></div>
+          <div><label for="mRate">Interest rate (% / yr)</label><input type="number" id="mRate" value="6.5" min="0" max="20" step="0.05"></div>
+          <div><label for="mYears">Loan term (years)</label><input type="number" id="mYears" value="30" min="5" max="40" step="1"></div>
+        </div>
+        <div class="mini-out">
+          <div><span>Loan amount</span><b id="mPrincipal">—</b></div>
+          <div><span>Principal &amp; interest</span><b id="mPI">—</b></div>
+          <div><span>Property tax</span><b id="mTax">—</b></div>
+          <div><span>Insurance</span><b id="mIns">—</b></div>
+          <div><span>HOA</span><b id="mHoa">—</b></div>
+          <div class="total-row"><span>Estimated monthly</span><span id="mTotal">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Compare modal -->
+<div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+  <div class="modal-card wide">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="compare-table-wrap">
+      <h2 id="compareTitle">Compare homes</h2>
+      <p class="hint" id="compareNote"></p>
+      <table class="compare">
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Search button scrolls to results and focuses the field on small screens.
+  document.getElementById("searchBtn").addEventListener("click", function () {
+    document.getElementById("browse").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("searchInput").focus();
+  });
+</script>
+</body>
+</html>
