@@ -32,7 +32,7 @@ const state = {
   status: "", savedOnly: false, sort: "featured"
 };
 
-/* ---------- SVG property art (no external images — always loads) ---------- */
+/* ---------- Listing photos: real Unsplash stock; SVG art kept as fallback ---------- */
 const PALETTES = [
   { sky: ["#7dd3fc", "#e0f2fe"], wall: "#f8fafc", roof: "#334155", door: "#0ea5e9", accent: "#38bdf8" },
   { sky: ["#fda4af", "#fef3c7"], wall: "#fff7ed", roof: "#7c2d12", door: "#ea580c", accent: "#f59e0b" },
@@ -43,7 +43,14 @@ const PALETTES = [
 ];
 const pick = (arr, n) => arr[n % arr.length];
 
-function houseArt(l, w = 640, h = 400) {
+/* Real stock photo (Unsplash) with SVG illustration as offline fallback */
+function houseArt(l) {
+  if (l.photo) return `<img class="listing-photo" src="${l.photo}" alt="Photo of ${esc(l.title)} in ${esc(l.neighborhood)}, Atlanta" loading="lazy" onerror="this.outerHTML=houseArtSVG(window.__hhFallback[${l.id}])">`;
+  return houseArtSVG(l);
+}
+window.__hhFallback = Object.fromEntries(LISTINGS.map(l => [l.id, l]));
+
+function houseArtSVG(l, w = 640, h = 400) {
   const p = pick(PALETTES, l.id * 2 + (l.type === "Condo" ? 1 : 0));
   const uid = "g" + l.id;
   const sky = `<defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
